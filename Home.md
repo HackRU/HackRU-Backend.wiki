@@ -5,3 +5,10 @@ Welcome to the HackRU-Backend wiki! We'll be using Typescript, Node.js, and Serv
 ## /authorize:
 
 ## /attend_event:
+
+**Method**: POST 
+
+**DATA**: JSON
+
+**EXAMPLE JSON**:
+
