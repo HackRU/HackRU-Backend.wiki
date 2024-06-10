@@ -3,3 +3,5 @@ Welcome to the HackRU-Backend wiki! We'll be using Typescript, Node.js, and Serv
 # Endpoints: 
 
 ## /authorize:
+
+## /attend_event
