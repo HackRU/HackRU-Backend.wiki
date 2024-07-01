@@ -92,7 +92,6 @@ This sample JSON request body represents changing the last name of the hacker, g
 | User provided invalid updates: update registration status in a way that doesn't follow registration order, update password or _id | {'statusCode': 400, message: 'Bad updates.'} |
 | Success update | {'statusCode': 200, message: 'User updated successfully'} |
 | Internal error | {'statusCode': 500, message: 'Internal server error'} |
-
-
+***
 
 
