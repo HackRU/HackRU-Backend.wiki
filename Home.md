@@ -58,7 +58,7 @@ again: true/false (optional) - whether an event can be checked in again (more th
 
 ***
 ## /create: 
-**
+***
 ## /update:
 
 **METHOD:** POST
