@@ -57,7 +57,8 @@ again: true/false (optional) - whether an event can be checked in again (more th
 
 
 ***
-
+## /create: 
+**
 ## /update:
 
 **METHOD:** POST
@@ -92,6 +93,6 @@ This sample JSON request body represents changing the last name of the hacker, g
 | Success update | {'statusCode': 200, message: 'User updated successfully'} |
 | Internal error | {'statusCode': 500, message: 'Internal server error'} |
 
-## /create: 
+
 
 
