@@ -58,6 +58,40 @@ again: true/false (optional) - whether an event can be checked in again (more th
 
 ***
 
+## /update:
+
+**METHOD:** POST
+
+**BODY REQUEST TYPE:** JSON
+
+**EXAMPLE BODY REQUEST:**
+
+```
+{
+    user_email: 'hacker@hackru.org',
+    auth_email: 'hacker@hackru.org',
+    auth_token: 'user.JWT.token',
+    updates: {
+        $set: {
+            last_name: 'sampleLastName'
+        }
+    }
+}
+```
+This sample JSON request body represents changing the last name of the hacker, given they provide a valid auth token.
+
+
+**Return:**
+| Situation | Return value |
+|-----------------|-----------------|
+| Invalid auth token | {'statusCode': 401, message: 'Unauthorized'} |
+| Auth user (auth_email) not found | {'statusCode': 404, message: 'Auth user not found'} |
+| Auth user does not have a valid role to update (organizer/director/hacker) | {'statusCode': 401, message: 'Unauthorized. Auth user is not an organizer/director/hacker.'} |
+| User to be updated not found | {'statusCode': 404, message: 'User to be updated not found.'} |
+| User provided invalid updates: update registration status in a way that doesn't follow registration order, update password or _id, | {'statusCode': 400, message: 'Bad updates.'} |
+| Success update | {'statusCode': 200, message: 'User updated successfully'} |
+| Internal error | {'statusCode': 500, message: 'Internal server error'} |
+
 ## /create: 
 
 
