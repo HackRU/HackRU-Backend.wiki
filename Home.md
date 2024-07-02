@@ -93,5 +93,41 @@ This sample JSON request body represents changing the last name of the hacker, g
 | Success update | {'statusCode': 200, message: 'User updated successfully'} |
 | Internal error | {'statusCode': 500, message: 'Internal server error'} |
 ***
+## /discord:
 
+**METHOD:** POST
+
+**BODY REQUEST TYPE:** JSON
+
+**EXAMPLE BODY REQUEST:**
+
+```
+{
+    email: 'hacker@hackru.org',
+    auth_token: 'user JWT',
+    code: 'discord code from OAuth2'
+}
+```
+
+**Return:**
+| Situation | Return value |
+|-----------------|-----------------|
+| Invalid auth token | {'statusCode': 401, message: 'Unauthorized'} |
+| User (email) not found | {'statusCode': 404, message: 'User not found'} |
+| Success | {'statusCode': 200, message: 'Discord user verified', discordId: 'discord user id', discordUsername: 'discord username'} |
+| Internal error | {'statusCode': 500, message: 'Internal Server Error', error: error} |
+
+If successful, user in database gets updated:
+```
+{
+    discord: {
+      user_id: 'discord user id',
+      username: 'discord username',
+      access_token: 'discord auth access token',
+      refresh_token: 'discord auth refresh token',
+      expires_at: 'timestamp (ms) when token expires'
+    }
+}
+```
+***
 
