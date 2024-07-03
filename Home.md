@@ -105,7 +105,8 @@ This sample JSON request body represents changing the last name of the hacker, g
 {
     email: 'hacker@hackru.org',
     auth_token: 'user JWT',
-    code: 'discord code from OAuth2'
+    code: 'discord code from OAuth2',
+    redirect_uri: 'discord redirect uri'
 }
 ```
 
