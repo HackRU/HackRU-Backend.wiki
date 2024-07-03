@@ -58,6 +58,28 @@ again: true/false (optional) - whether an event can be checked in again (more th
 
 ***
 ## /create: 
+**METHOD:** POST
+
+**BODY REQUEST TYPE:** JSON
+
+**EXAMPLE BODY REQUEST:**
+
+```
+{
+    email: 'hacker@hackru.org',
+    password: 'hackerPassword'
+}
+```
+This is the minimum required JSON body for the /create endpoint which includes simply the Hacker email and password.
+
+
+**Return:**
+| Situation | Return value |
+|-----------------|-----------------|
+| Registration Time Has Passed | {'statusCode': 400, message: 'Registration is closed!'} |
+| Creating a duplicate of existing user | {'statusCode': 400, message: 'Duplicate User'} |
+| Successfully create user | {'statusCode': 200, message: 'User created!'} |
+
 ***
 ## /update:
 
