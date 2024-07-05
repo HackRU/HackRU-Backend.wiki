@@ -153,4 +153,30 @@ If successful, user in database gets updated:
 }
 ```
 ***
+## /read:
 
+**METHOD:** POST
+
+**BODY REQUEST TYPE:** JSON
+
+**EXAMPLE BODY REQUEST:**
+
+```
+{
+  "auth_email": "hacker@hackru.org",
+  "auth_token": "user.JWT.token",
+  "email": "lookup@hackru.org"
+}
+```
+
+**RETURN:**
+
+| Situation | Return value |
+|-----------------|-----------------|
+| Invalid auth token | {'statusCode': 401, message: 'Unauthorized'} |
+| Auth user (auth_email) not found | {'statusCode': 404, message: 'Auth user not found.'} |
+| Auth user does not have a valid role (hacker/director/organizer) | {'statusCode': 401, message: 'Unauthorized. Auth user is not an organizer/director/hacker.'} |
+| Hacker tries to look up information for a different user | {'statusCode': 403, message: 'Hackers can only look up their own information.'} |
+| Look-up user (email) not found | {'statusCode': 404, message: 'Look-up user not found.'} |
+| Success | {'statusCode': 200, body: [User Object]} |
+| Internal error | {'statusCode': 500, message: 'Internal server error.', error: [Error details]} |
