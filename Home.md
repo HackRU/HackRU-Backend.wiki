@@ -180,3 +180,60 @@ If successful, user in database gets updated:
 | Look-up user (email) not found | {'statusCode': 404, message: 'Look-up user not found.'} |
 | Success | {'statusCode': 200, body: [User Object]} |
 | Internal error | {'statusCode': 500, message: 'Internal server error.', error: [Error details]} |
+
+***
+
+## /resume:
+
+**METHOD:** POST
+
+**BODY REQUEST TYPE:** JSON
+
+**EXAMPLE BODY REQUEST:**
+
+```
+{
+  "email": "hacker@hackru.org",
+  "auth_token": "user.JWT.token"
+}
+```
+
+**RETURN:**
+
+| Situation | Return value |
+|-----------------|-----------------|
+| Invalid auth token | {'statusCode': 401, message: 'Unauthorized'} |
+| User has already submitted a resume before | {'statusCode': 400, message: 'You already submitted a resume'} |
+| Success | {'statusCode': 200, body: {url, message: 'Upload the resume through the generated URL.'}} |
+| Internal error | {'statusCode': 500, message: 'Internal server error.', error: [Error details]} |
+
+If this endpoint returns the success case, there will be a URL in the return body. You can call that URL, with **PUT** http method, and attach your PDF file in the body as type **'Binary.'** Do keep in mind that it **ONLY accepts PDF files.**
+
+
+***
+ 
+## /waiver:
+
+**METHOD:** POST
+
+**BODY REQUEST TYPE:** JSON
+
+**EXAMPLE BODY REQUEST:**
+
+```
+{
+  "email": "hacker@hackru.org",
+  "auth_token": "user.JWT.token"
+}
+```
+
+**RETURN:**
+
+| Situation | Return value |
+|-----------------|-----------------|
+| Invalid auth token | {'statusCode': 401, message: 'Unauthorized'} |
+| User has already submitted a waiver before | {'statusCode': 400, message: 'You already submitted a waiver'} |
+| Success | {'statusCode': 200, body: {url, message: 'Upload the waiver through the generated URL.'}} |
+| Internal error | {'statusCode': 500, message: 'Internal server error.', error: [Error details]} |
+
+If this endpoint returns the success case, there will be a URL in the return body. You can call that URL, with **PUT** http method, and attach your PDF file in the body as type **'Binary.'** Do keep in mind that it **ONLY accepts PDF files.**
