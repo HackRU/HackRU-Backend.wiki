@@ -237,3 +237,33 @@ If this endpoint returns the success case, there will be a URL in the return bod
 | Internal error | {'statusCode': 500, message: 'Internal server error.', error: [Error details]} |
 
 If this endpoint returns the success case, there will be a URL in the return body. You can call that URL, with **PUT** http method, and attach your PDF file in the body as type **'Binary.'** Do keep in mind that it **ONLY accepts PDF files.**
+
+
+***
+
+## /reset-password:
+
+**METHOD:** POST
+
+**BODY REQUEST TYPE:** JSON
+
+**EXAMPLE BODY REQUEST:**
+
+```
+{
+  "email": "hacker@hackru.org",
+  "reset_token": "tokenFromEmail",
+  "new_password": "iLoveHackRU"
+}
+
+```
+
+**RETURN:**
+
+| Situation | Return value |
+|-----------------|-----------------|
+| User did not request a password change | {'statusCode': 403, message: 'You did not request a password change'} |
+| Invalid reset token | {'statusCode': 401, message: 'Reset token is invalid'} |
+| Reset token has expired | {'statusCode': 401, message: 'Reset token has expired'} |
+| Successful password update | {'statusCode': 200, message: 'Password reset successful'} |
+| Internal error | {'statusCode': 500, message: 'Internal server error.', error: [Error details]} |
