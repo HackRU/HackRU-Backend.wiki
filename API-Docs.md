@@ -267,3 +267,37 @@ If this endpoint returns the success case, there will be a URL in the return bod
 | Reset token has expired | {'statusCode': 401, message: 'Reset token has expired'} |
 | Successful password update | {'statusCode': 200, message: 'Password reset successful'} |
 | Internal error | {'statusCode': 500, message: 'Internal server error.', error: [Error details]} |
+
+
+***
+
+## /points:
+
+**METHOD:** POST
+
+**BODY REQUEST TYPE:** JSON
+
+**EXAMPLE BODY REQUEST:**
+
+```
+{
+  "email": "hacker@hackru.org",
+  "auth_token": "user.JWT.token"
+}
+
+```
+
+**RETURN:**
+
+| Situation           | Return Value              
+|---------------------|----------------------------|
+| Invalid email format | {'statusCode': 400, message: 'Invalid email format'}             
+| Invalid auth token   | {'statusCode': 401, message: 'Unauthorized'}              
+| User not found       | {'statusCode': 404, message: 'User not found.'}
+| Success              | {'statusCode': 200, body: { balance: number, total_points: number }}
+| Internal error       | {'statusCode': 500, message: 'Internal server error.', error: [Error details]}
+
+**Notes:**
+- This endpoint is specifically for the F24 Hackathon points system.
+- The endpoint uses JWT for authentication.
+- All corner cases should be handled, including invalid email, invalid JWT token, non-existent email in Users collection, and non-existent hacker in Points collection.
