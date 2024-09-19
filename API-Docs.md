@@ -37,11 +37,12 @@ Welcome to the HackRU-Backend wiki! We'll be using Typescript, Node.js, and Serv
 **EXAMPLE BODY REQUEST**:
 
 ```
-auth_email: "AuthUser@gmail.com" (this user must have role director/organizer),
+auth_email: "AuthUser@gmail.com", (this user must have role director/organizer)
 auth_token: "authentication-token",
 qr: "hacker-email@hackru.org",
 event: "dinner", 
-again: true/false (optional) - whether an event can be checked in again (more than once)
+limit: 1, (how many times user can attend this event)
+points: 10, (optional - amount of points user earns for this event)
 ```
 **RETURN:**
 
@@ -51,7 +52,7 @@ again: true/false (optional) - whether an event can be checked in again (more th
 | Hacker (qr) not found | {'statusCode': 404, message: 'User not found'} |
 | Auth user (auth_email) not found | {'statusCode': 404, message: 'Auth user not found'} |
 | Auth user does not have roles organizer/director | {'statusCode': 401, message: 'Only directors/organizers can call this endpoint.'} |
-| User tries to check into an event that can only be attended once and they have already checked into that event once before (again = false)| {'statusCode': 409, message: 'User already checked into event.'} |
+| User tries to check into an event that they reached the limit for | {'statusCode': 409, message: 'User already checked into event.'} |
 | Success check-in | {'statusCode': 200, message: 'user successfully checked into event'} |
 | Internal error | {'statusCode': 500, message: 'Internal server error'} |
 
