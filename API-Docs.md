@@ -283,7 +283,10 @@ If this endpoint returns the success case, there will be a URL in the return bod
 ```
 {
   "email": "hacker@hackru.org",
-  "auth_token": "user.JWT.token"
+  "auth_token": "user.JWT.token",
+  "buy_ins": [
+      // Array of buy_ins
+   ]
 }
 
 ```
@@ -301,4 +304,5 @@ If this endpoint returns the success case, there will be a URL in the return bod
 **Notes:**
 - This endpoint is specifically for the F24 Hackathon points system.
 - The endpoint uses JWT for authentication.
+- Returns empty array if user has no buy_ins
 - All corner cases should be handled, including invalid email, invalid JWT token, non-existent email in Users collection, and non-existent hacker in Points collection.
