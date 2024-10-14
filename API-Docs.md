@@ -104,6 +104,14 @@ This is the minimum required JSON body for the /create endpoint which includes s
 ```
 This sample JSON request body represents changing the last name of the hacker, given they provide a valid auth token.
 
+*THIS CALL WILL RETURN 400 STATUS IF:*
+- If you don't follow the FSM model with regard to registration status
+<img src="https://github.com/user-attachments/assets/631ae02c-00ea-4375-9c11-017d43831201" alt="Image" width="250" />
+
+- If you attempt to update these fields: `'_id', 'password', 'discord', 'created_at', 'registered_at'`
+
+- If your profile is not entirely filled out.
+
 
 **Return:**
 | Situation | Return value |
