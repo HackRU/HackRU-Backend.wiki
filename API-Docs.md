@@ -338,10 +338,11 @@ If this endpoint returns the success case, there will be a URL in the return bod
 ]
 ```
 
-**Criteria for a success call:**
+**Criterias for a successful call:**
 - All the `prize_id` in the `buy_ins` array must match ALL the `prize_id` in the attribute `buy_ins` in the Points collection. For instance, if your request body has prizeA, prizeB, prizeC, then the `buy_ins` array in the Points collection must contain those prizes as well (ordering does not matter). Else, the request will not be fulfilled. 
 
 - The sum of `buy_in` in the `buy_ins` array MUST BE LESS THAN OR EQUAL to the `total_points` attribute in the `Points` collection. 
+
 **Return:**
 
 
