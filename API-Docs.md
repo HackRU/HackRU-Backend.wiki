@@ -361,6 +361,8 @@ If this endpoint returns the success case, there will be a URL in the return bod
 "auth_token": "token", 
 ```
 
+**What it does**: Returns the sum of each prize all across the Points collection. 
+
 **Return:**
 
 
