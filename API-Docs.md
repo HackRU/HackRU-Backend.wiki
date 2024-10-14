@@ -370,7 +370,7 @@ If this endpoint returns the success case, there will be a URL in the return bod
 "auth_token": "token", 
 ```
 
-**What it does**: Returns the sum of each prize all across the Points collection. 
+**What it does**: Returns the sum of all buy-ins for each prize across the Points collection. 
 
 **Return:**
 
@@ -378,7 +378,7 @@ If this endpoint returns the success case, there will be a URL in the return bod
 | Situation           | Return Value              
 |---------------------|----------------------------|
 | Unauthorized      | {'statusCode': 401, message: 'Unauthorized'}             
-| Success | {'statusCode': 200, 'result': [prizeA: number, prizeB: number, prizeC: number]}              
+| Success | {'statusCode': 200, prizeA: number, prizeB: number, prizeC: number}              
 | Internal error      | {'statusCode': 500, 'message': 'Internal server error'}
 
 ***
