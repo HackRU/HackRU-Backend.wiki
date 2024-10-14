@@ -28,7 +28,7 @@ Welcome to the HackRU-Backend wiki! We'll be using Typescript, Node.js, and Serv
 ***
 
 
-## /attend_event:
+## /attend-event:
 
 **METHOD**: POST 
 
@@ -52,8 +52,8 @@ points: 10, (optional - amount of points user earns for this event)
 | Hacker (qr) not found | {'statusCode': 404, message: 'User not found'} |
 | Auth user (auth_email) not found | {'statusCode': 404, message: 'Auth user not found'} |
 | Auth user does not have roles organizer/director | {'statusCode': 401, message: 'Only directors/organizers can call this endpoint.'} |
-| User tries to check into an event that they reached the limit for | {'statusCode': 409, message: 'User already checked into event.'} |
-| Success check-in | {'statusCode': 200, message: 'user successfully checked into event'} |
+| User tries to check into an event that they reached the limit for | {'statusCode': 409, message: 'User already checked into event.', attendance: number} |
+| Success check-in | {'statusCode': 200, message: 'user successfully checked into event', attendance: number} |
 | Internal error | {'statusCode': 500, message: 'Internal server error'} |
 
 
