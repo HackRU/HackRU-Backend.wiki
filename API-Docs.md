@@ -378,7 +378,7 @@ If this endpoint returns the success case, there will be a URL in the return bod
 | Situation           | Return Value              
 |---------------------|----------------------------|
 | Unauthorized      | {'statusCode': 401, message: 'Unauthorized'}             
-| Success | {'statusCode': 200, prizeA: number, prizeB: number, prizeC: number}              
+| Success | {'statusCode': 200, buyIns: {<prizeID>: <sum of prizeID across Points collection>, ....} }
 | Internal error      | {'statusCode': 500, 'message': 'Internal server error'}
 
 ***
