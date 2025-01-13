@@ -124,6 +124,7 @@ This sample JSON request body represents changing the last name of the hacker, g
 | Success update | {'statusCode': 200, message: 'User updated successfully'} |
 | Internal error | {'statusCode': 500, message: 'Internal server error'} |
 ***
+
 ## /discord:
 
 **METHOD:** POST
@@ -381,4 +382,44 @@ If this endpoint returns the success case, there will be a URL in the return bod
 | Success | {'statusCode': 200, buyIns: {prizeID: integer sum of prizeID across Points collection, ....} }
 | Internal error      | {'statusCode': 500, 'message': 'Internal server error'}
 
+***
+
+## /verify-email:
+
+**METHOD:** POST
+
+**BODY REQUEST TYPE:** JSON
+
+To send the user a verification email, specify `email` and `auth_token`. To verify, specify only `code`.
+
+**EXAMPLE BODY REQUEST:**
+
+```
+{
+    email: 'hacker@hackru.org',
+    auth_token: 'user JWT',
+}
+```
+OR
+```
+{
+    code: 'email verification code'
+}
+```
+
+**Return:**
+| Situation | Return value |
+|-----------------|-----------------|
+| Invalid auth token | {'statusCode': 401, message: 'Unauthorized'} |
+| User (email) not found | {'statusCode': 404, message: 'User not found'} |
+| Success | {'statusCode': 200, message: 'HackRU account ({email}) verified successfully.'} |
+| Invalid code | {'statusCode': 400, message: 'Invalid email verification code. It may be expired.'} |
+| Internal error | {'statusCode': 500, message: 'Internal Server Error', error: error} |
+
+If successful, user in database gets updated:
+```
+{
+    email_verified: true
+}
+```
 ***
