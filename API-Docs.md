@@ -175,7 +175,8 @@ If successful, user in database gets updated:
 {
   "auth_email": "hacker@hackru.org",
   "auth_token": "user.JWT.token",
-  "email": "lookup@hackru.org"
+  "email": "lookup@hackru.org",
+  "all" (optional): false (default)
 }
 ```
 
