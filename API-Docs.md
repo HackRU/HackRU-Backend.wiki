@@ -424,3 +424,27 @@ If successful, user in database gets updated:
 }
 ```
 ***
+
+## /delete:
+
+**METHOD**: POST 
+
+**BODY REQUEST TYPE**: JSON
+
+**EXAMPLE BODY REQUEST**:
+
+```
+auth_email: "AuthUser@gmail.com", (this user must have role director/organizer)
+auth_token: "authentication-token",
+email: "UserThatWillBeDeleted@gmail.com"
+```
+**RETURN:**
+
+| Situation | Return value |
+|-----------------|-----------------|
+| Auth token not valid | {'statusCode': 401, message: 'Unauthorized'} |
+| User not found | {'statusCode': 404, message: 'User not found'} |
+| Auth user (auth_email) not found | {'statusCode': 404, message: 'Auth user not found'} |
+| Auth user does not have roles organizer/director | {'statusCode': 401, message: 'Only directors/organizers can call this endpoint.'} | |
+| Success | {'statusCode': 200, message: 'Deleted {user_email} successfully'} |
+| Internal error | {'statusCode': 500, message: 'Internal server error'} |
