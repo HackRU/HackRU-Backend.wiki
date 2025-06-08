@@ -448,3 +448,58 @@ email: "UserThatWillBeDeleted@gmail.com"
 | Auth user does not have roles organizer/director | {'statusCode': 401, message: 'Only directors/organizers can call this endpoint.'} | |
 | Success | {'statusCode': 200, message: 'Deleted {user_email} successfully'} |
 | Internal error | {'statusCode': 500, message: 'Internal server error'} |
+
+## /interest-form:
+
+**METHOD:** POST
+
+**BODY REQUEST TYPE:** JSON
+
+**EXAMPLE BODY REQUEST:**
+
+```json
+{
+    "firstName": "John",
+    "lastName": "Doe", 
+    "age": 20,
+    "phoneNumber": "+1234567890",
+    "email": "john.doe@university.edu",
+    "school": "Rutgers University",
+    "levelOfStudy": "Undergraduate",
+    "countryOfResidence": "United States",
+    "linkedInUrl": "https://linkedin.com/in/johndoe",
+    "mlh_code_of_conduct": true,
+    "mlh_privacy_policy": true,
+    "mlh_terms_and_conditions": true
+}
+```
+
+**REQUIRED FIELDS:**
+- `firstName` (string)
+- `lastName` (string) 
+- `age` (number)
+- `phoneNumber` (string)
+- `email` (string, must be valid email format)
+- `school` (string)
+- `levelOfStudy` (string)
+- `countryOfResidence` (string)
+- `mlh_code_of_conduct` (boolean)
+- `mlh_privacy_policy` (boolean)
+- `mlh_terms_and_conditions` (boolean)
+
+**OPTIONAL FIELDS:**
+- `linkedInUrl` (string, must be valid LinkedIn profile URL if provided)
+**RETURN:**
+
+| Situation | Return Value |
+|-----------|-------------|
+| Successful form submission | {'statusCode': 200, message: 'Successful Form Submission', submissionId: 'database-generated-id'} |
+| Invalid LinkedIn URL format | {'statusCode': 422, message: 'Please provide a valid LinkedIn profile URL (e.g., https://linkedin.com/in/yourname)'} |
+| Internal error | {'statusCode': 500, message: 'Internal Server Error', error: 'error-details'} |
+
+**NOTES:**
+- LinkedIn URL is optional but if provided, must follow the format: `https://linkedin.com/in/username`
+- All MLH fields are required and must be boolean values
+- Email format is validated by the schema
+- Age must be a positive number
+- Form data is stored in the `interest-forms` collection
