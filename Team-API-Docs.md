@@ -1,4 +1,4 @@
-## /teams/create:
+## /create:
 
 **METHOD:** POST
 
